@@ -1,0 +1,246 @@
+.packages-page {
+  padding: 30px;
+  background: var(--bg-main);
+  min-height: calc(100vh - 80px);
+}
+
+/* HEADER */
+.packages-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.packages-header h1 {
+  color: var(--text-heading);
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.packages-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.add-package-btn {
+  background: var(--primary);
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.add-package-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(2, 0, 125, 0.15);
+}
+
+/* SEARCH */
+.package-toolbar {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.package-search {
+  width: 320px;
+  height: 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  transition: var(--transition);
+}
+
+.package-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.package-search svg {
+  color: var(--text-muted);
+}
+
+.package-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text-heading);
+}
+
+.package-search input::placeholder {
+  color: var(--text-muted);
+}
+
+/* GRID */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.package-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-dark);
+}
+
+/* ICON */
+.package-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.package-card:hover .package-icon {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+.package-card h3 {
+  color: var(--text-heading);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.package-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* PRICE */
+.package-price {
+  color: var(--secondary-hover);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* STATUS */
+.package-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.package-status.active {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.package-status.inactive {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* ACTIONS */
+.package-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.package-actions button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.package-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.view-btn {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.view-btn:hover {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+.edit-btn {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.edit-btn:hover {
+  background: var(--warning);
+  color: var(--text-white);
+}
+
+.delete-btn {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: var(--text-white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .packages-page {
+    padding: 20px;
+  }
+
+  .packages-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .package-search {
+    width: 100%;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Color System */
+  --primary: #02007D;        /* Royal Brand Blue */
+  --primary-hover: #01005a;
+  --primary-light: #eef2ff;
+  --secondary: #F4B400;      /* Amber / Gold */
+  --secondary-hover: #d99f00;
+  
+  --bg-main: #f8fafc;        /* Cool Slate Main BG */
+  --bg-card: #ffffff;
+  --bg-sidebar: #02007d;     /* Sidebar BG */
+  
+  --text-main: #475569;      /* Slate 600 */
+  --text-muted: #94a3b8;     /* Slate 400 */
+  --text-heading: #0f172a;   /* Slate 900 */
+  --text-white: #ffffff;
+  
+  --border-color: #f1f5f9;   /* Slate 100 */
+  --border-dark: #e2e8f0;    /* Slate 200 */
+  
+  /* Status Colors */
+  --success: #10b981;
+  --success-bg: #dcfce7;
+  --success-text: #15803d;
+  
+  --warning: #f59e0b;
+  --warning-bg: #fef3c7;
+  --warning-text: #b45309;
+  
+  --danger: #ef4444;
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+
+  --info: #3b82f6;
+  --info-bg: #dbeafe;
+  --info-text: #1d4ed8;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(2, 0, 125, 0.04), 0 4px 6px -2px rgba(2, 0, 125, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(2, 0, 125, 0.06), 0 10px 10px -5px rgba(2, 0, 125, 0.03);
+  --shadow-hover: 0 12px 25px rgba(2, 0, 125, 0.08);
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark {
+  --bg-main: #0b0f19;
+  --bg-card: #151b2c;
+  --bg-sidebar: #0a0e27;
+
+  --text-heading: #f8fafc;
+  --text-main: #cbd5e1;
+  --text-muted: #64748b;
+
+  --border-color: #232c43;
+  --border-dark: #334155;
+
+  --primary-light: rgba(255, 255, 255, 0.05);
+
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Full screen container setup */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Global Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Dashboard layout definitions for static/fixed sidebar */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-main);
+  width: 100%;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 260px; /* matches default sidebar width */
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebar-collapsed .dashboard-main {
+  margin-left: 80px; /* matches collapsed sidebar width */
+}
