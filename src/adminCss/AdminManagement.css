@@ -193,24 +193,107 @@
 
 .modal-card {
   background: var(--bg-card);
-  width: 480px;
-  border-radius: var(--radius-lg);
-  padding: 30px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+
+  width: 560px;
+  max-width: 95%;
+
+  border-radius: 20px;
+  padding: 28px;
+
   border: 1px solid var(--border-color);
-  animation: modalFadeIn 0.3s ease;
+
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.06);
+
+  animation: modalFadeIn 0.25s ease;
+
+  max-height: 90vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
 }
 
+.modal-card form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.close-btn:hover {
+  background: var(--bg-main);
+  color: var(--danger);
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: 999px;
+
+}
+
+/* Smooth Animation */
 @keyframes modalFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(20px) scale(0.96);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
+
 
 .modal-header {
   display: flex;
@@ -240,6 +323,26 @@
 
 .modal-body {
   margin-bottom: 24px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 8px;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
 .form-group {
@@ -306,20 +409,35 @@
 
 .modal-actions {
   display: flex;
-  justify-content: flex-end;
   gap: 12px;
+
+  margin-top: 20px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.cancel-btn,
+.submit-btn {
+  flex: 1;
+
+  height: 46px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
 }
 
 .cancel-btn {
   background: transparent;
   border: 1px solid var(--border-dark);
   color: var(--text-heading);
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: var(--transition);
+
 }
 
 .cancel-btn:hover {
@@ -327,19 +445,14 @@
 }
 
 .submit-btn {
-  background: var(--primary);
   border: none;
-  color: var(--text-white);
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: var(--transition);
+  background: var(--primary);
+  color: #fff;
 }
 
 .submit-btn:hover {
-  background: var(--primary-hover);
+  transform: translateY(-1px);
+  opacity: 0.95;
 }
 
 @media (max-width: 992px) {
@@ -348,9 +461,11 @@
     align-items: flex-start;
     gap: 15px;
   }
+
   .mgmt-search {
     width: 100%;
   }
+
   .mgmt-table-card {
     overflow-x: auto;
   }

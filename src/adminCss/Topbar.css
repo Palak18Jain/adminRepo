@@ -132,12 +132,21 @@
   box-shadow: var(--shadow-sm);
 }
 
-.profile-card img {
-  width: 36px;
-  height: 36px;
+.profile-avatar-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  object-fit: cover;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  flex-shrink: 0;
   border: 2px solid var(--primary);
+}
+
+.profile-avatar-icon svg {
+  color: var(--text-white);
 }
 
 .profile-details {

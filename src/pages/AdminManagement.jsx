@@ -13,7 +13,7 @@ function AdminManagement() {
 
   // Search filter
   const [searchTerm, setSearchTerm] = useState("");
-  const filteredAdmins = admins.filter(admin => 
+  const filteredAdmins = admins.filter(admin =>
     admin.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     admin.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -23,6 +23,7 @@ function AdminManagement() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNo, setPhoneNo] = useState("");
+  const [location, setLocation] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("active");
   const [error, setError] = useState("");
@@ -114,7 +115,7 @@ function AdminManagement() {
     e.preventDefault();
     setError("");
 
-    if (!name.trim() || !email.trim() || !phoneNo.trim() || !password.trim()) {
+    if (!name.trim() || !email.trim() || !phoneNo.trim() || !location.trim() || !password.trim()) {
       setError("All fields are required.");
       return;
     }
@@ -131,6 +132,7 @@ function AdminManagement() {
           name: name.trim(),
           email: email.trim(),
           phone_no: phoneNo.trim(),
+          location: location.trim(),
           password: password.trim(),
           status
         })
@@ -144,6 +146,7 @@ function AdminManagement() {
         setName("");
         setEmail("");
         setPhoneNo("");
+        setLocation("");
         setPassword("");
         setStatus("active");
       } else {
@@ -168,7 +171,7 @@ function AdminManagement() {
       <Sidebar />
       <div className="dashboard-main">
         <Topbar />
-        
+
         <div className="admin-mgmt-page">
           {/* Header */}
           <div className="mgmt-header">
@@ -186,9 +189,9 @@ function AdminManagement() {
           <div className="mgmt-toolbar">
             <div className="mgmt-search">
               <Search size={18} />
-              <input 
-                type="text" 
-                placeholder="Search admins by name or email..." 
+              <input
+                type="text"
+                placeholder="Search admins by name or email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -203,6 +206,7 @@ function AdminManagement() {
                   <th>Admin Details</th>
                   <th>Email</th>
                   <th>Phone</th>
+                  <th>Location</th>
                   <th>Role</th>
                   <th>Status</th>
                   <th>Actions</th>
@@ -211,7 +215,7 @@ function AdminManagement() {
               <tbody>
                 {filteredAdmins.length === 0 ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: "center", padding: "30px", color: "var(--text-muted)" }}>
+                    <td colSpan="7" style={{ textAlign: "center", padding: "30px", color: "var(--text-muted)" }}>
                       No administrator accounts found.
                     </td>
                   </tr>
@@ -228,6 +232,7 @@ function AdminManagement() {
                       </td>
                       <td>{admin.email}</td>
                       <td>{admin.phone_no}</td>
+                      <td>{admin.location || "N/A"}</td>
                       <td>
                         <span style={{ textTransform: "capitalize", fontWeight: "600" }}>{admin.role === 'super_admin' ? 'Super Admin' : 'Admin'}</span>
                       </td>
@@ -238,15 +243,15 @@ function AdminManagement() {
                       </td>
                       <td>
                         <div className="action-buttons">
-                          <button 
-                            className="status-btn" 
+                          <button
+                            className="status-btn"
                             onClick={() => handleToggleStatus(admin.id, admin.status)}
                             title={admin.status === "active" ? "Deactivate" : "Activate"}
                           >
                             {admin.status === "active" ? <PowerOff size={16} /> : <Power size={16} />}
                           </button>
-                          <button 
-                            className="delete-btn" 
+                          <button
+                            className="delete-btn"
                             onClick={() => handleDeleteAdmin(admin.id)}
                             title="Delete"
                           >
@@ -273,7 +278,7 @@ function AdminManagement() {
                 <X size={20} />
               </button>
             </div>
-            
+
             <form onSubmit={handleAddAdminSubmit}>
               <div className="modal-body">
                 {error && (
@@ -283,71 +288,91 @@ function AdminManagement() {
                   </div>
                 )}
 
-                <div className="form-group">
-                  <label>Full Name</label>
-                  <input 
-                    type="text" 
-                    className="form-input" 
-                    placeholder="Enter name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Full Name</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="Enter name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Email Address</label>
+                    <input
+                      type="email"
+                      className="form-input"
+                      placeholder="admin@alaukik.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label>Email Address</label>
-                  <input 
-                    type="email" 
-                    className="form-input" 
-                    placeholder="admin@alaukik.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Phone Number</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="Enter phone number"
+                      value={phoneNo}
+                      onChange={(e) => setPhoneNo(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Location</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="Enter location"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label>Phone Number</label>
-                  <input 
-                    type="text" 
-                    className="form-input" 
-                    placeholder="Enter phone number"
-                    value={phoneNo}
-                    onChange={(e) => setPhoneNo(e.target.value)}
-                  />
-                </div>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Password</label>
+                    <input
+                      type="password"
+                      className="form-input"
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                  </div>
 
-                <div className="form-group">
-                  <label>Password</label>
-                  <input 
-                    type="password" 
-                    className="form-input" 
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Account Status</label>
-                  <select 
-                    className="form-select"
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                  >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                  </select>
+                  <div className="form-group">
+                    <label>Account Status</label>
+                    <select
+                      className="form-select"
+                      value={status}
+                      onChange={(e) => setStatus(e.target.value)}
+                    >
+                      <option value="active">Active</option>
+                      <option value="inactive">Inactive</option>
+                    </select>
+                  </div>
+                  <div >
+                    <div className="modal-actions">
+                      <button type="button" className="cancel-btn" onClick={() => setShowModal(false)}>
+                        Cancel
+                      </button>
+                      <button type="submit" className="submit-btn">
+                        Add Admin
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="modal-actions">
-                <button type="button" className="cancel-btn" onClick={() => setShowModal(false)}>
-                  Cancel
-                </button>
-                <button type="submit" className="submit-btn">
-                  Add Admin
-                </button>
-              </div>
+
             </form>
           </div>
         </div>

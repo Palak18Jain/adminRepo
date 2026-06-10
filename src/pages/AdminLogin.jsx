@@ -43,13 +43,17 @@ function AdminLogin() {
         body: JSON.stringify({ email: email.trim(), password })
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
       const data = await response.json();
       setIsLoading(false);
 
       if (data.success) {
         // Store JWT token and user details in localStorage
         localStorage.setItem("adminToken", data.token);
-        localStorage.setItem("adminUser", data.user.name);
+        localStorage.setItem("adminUser", JSON.stringify(data.user));
         localStorage.setItem("adminRole", data.user.role);
         
         // Redirect to Admin Dashboard
@@ -60,7 +64,7 @@ function AdminLogin() {
     } catch (err) {
       setIsLoading(false);
       setError("Server connection failed. Please ensure XAMPP Apache & MySQL are running.");
-      console.error("Login Error:", err);
+      console.error("Login Error:", err.message || err);
     }
   };
 

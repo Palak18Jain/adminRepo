@@ -12,6 +12,7 @@ import {
   ChevronRight,
   LogOut,
   ShieldCheck,
+  User,
 } from "lucide-react";
 
 import logoImg from "../assets/aluakikwhitelogo.png";
@@ -113,6 +114,10 @@ function Sidebar() {
 
       {/* Bottom Section with Logout Button */}
       <div className="sidebar-bottom">
+        {/* <NavLink to="/admin/profile" className={({isActive}) => isActive ? "menu-item active" : "menu-item"}>
+          <User size={18}/>
+          <span className="menu-text">Profile</span>
+        </NavLink> */}
         <button className="logout-btn" onClick={handleLogout} title="Logout">
           <LogOut size={18} />
           {!isCollapsed && <span className="menu-text">Logout</span>}

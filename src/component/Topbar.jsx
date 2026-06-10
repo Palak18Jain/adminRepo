@@ -18,6 +18,10 @@ function Topbar() {
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+  const [adminUser, setAdminUser] = useState({
+    name: "Admin",
+    role: "Administrator"
+  });
 
   const [notifications, setNotifications] = useState([
     { id: 1, text: "New booking received for Hyundai Creta", time: "5 mins ago", isRead: false },
@@ -66,6 +70,21 @@ function Topbar() {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
+
+    // Read admin user from local storage
+    const cachedUser = localStorage.getItem("adminUser");
+    if (cachedUser) {
+      try {
+        const parsed = JSON.parse(cachedUser);
+        setAdminUser({
+          name: parsed.name || "Admin",
+          role: parsed.role === "super_admin" ? "Super Admin" : "Administrator"
+        });
+      } catch (e) {
+        console.error("Error parsing adminUser in Topbar:", e);
+      }
+    }
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -77,8 +96,8 @@ function Topbar() {
       <div className="topbar-left">
 
         <div className="welcome-section">
-          <h2>Dashboard</h2>
-          <p>Welcome back, Admin 👋</p>
+          <h2>Welcome back, {adminUser.name} 👋</h2>
+          {/* <p>Welcome back, Admin 👋</p> */}
         </div>
 
         <div className="search-box">
@@ -133,20 +152,19 @@ function Topbar() {
 
         <div className="profile-wrapper">
           <div className={`profile-card ${showProfileDropdown ? "active" : ""}`} onClick={() => setShowProfileDropdown(!showProfileDropdown)}>
-            <img
-              src="https://i.pravatar.cc/150?img=12"
-              alt="admin"
-            />
+            <div className="profile-avatar-icon">
+              <User size={24} />
+            </div>
             <div className="profile-details">
-              <h4>Palak Jain</h4>
-              <p>Administrator</p>
+              <h4>{adminUser.name}</h4>
+              <p>{adminUser.role}</p>
             </div>
             <ChevronDown size={18} className={`chevron-icon ${showProfileDropdown ? "rotate" : ""}`} />
           </div>
           
           {showProfileDropdown && (
             <div className="profile-dropdown">
-              <button className="dropdown-btn">
+              <button className="dropdown-btn" onClick={() => navigate("/admin/profile")}>
                 <User size={16} />
                 <span>Admin Profile</span>
               </button>

@@ -34,7 +34,7 @@ function AdminDashboard() {
           <div className="dashboard-header">
 
             <div>
-              <h1>Welcome Back, Palak 👋</h1>
+              <h1>Dashboard</h1>
               <p>
                 Here's what's happening in your rental business today.
               </p>
